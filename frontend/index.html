@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Code Review Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="glow-sphere sphere-1"></div>
+  <div class="glow-sphere sphere-2"></div>
+
+  <div class="dashboard-container">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="brand">
+        <div class="logo-icon"></div>
+        <div class="brand-text">
+          <h1>PARTNR</h1>
+          <p>Real-Time Code Review Dashboard</p>
+        </div>
+      </div>
+      <div class="status-indicator">
+        <span id="connection-dot" class="dot disconnected"></span>
+        <span id="connection-status-text">Disconnected</span>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Active PRs</h3>
+          <p id="stat-active-prs">0</p>
+        </div>
+        <div class="stat-icon prs-icon"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>In Review</h3>
+          <p id="stat-in-review">0</p>
+        </div>
+        <div class="stat-icon review-icon"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Active Reviewers</h3>
+          <p id="stat-active-reviewers">0</p>
+        </div>
+        <div class="stat-icon reviewers-icon"></div>
+      </div>
+    </section>
+
+    <!-- Main Content Layout -->
+    <div class="dashboard-layout">
+      <!-- Left: PRs List -->
+      <main class="main-panel card">
+        <div class="panel-header">
+          <h2>Active Pull Requests</h2>
+          <span class="badge" id="pr-count-badge">0 Active</span>
+        </div>
+        <div class="table-container">
+          <table id="prs-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="prs-tbody">
+              <!-- Dynamically populated -->
+              <tr class="empty-state">
+                <td colspan="5">No active pull requests. Send a webhook to simulate activity!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+
+      <!-- Right: Charts -->
+      <aside class="side-panel">
+        <div class="card chart-card">
+          <h3>Reviewer Workloads</h3>
+          <div class="chart-container">
+            <canvas id="reviewerLoadChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <h3>PR Status Distribution</h3>
+          <div class="chart-container">
+            <canvas id="statusDistChart"></canvas>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Live Feed / Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+</body>
+</html>
